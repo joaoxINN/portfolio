@@ -1,0 +1,4 @@
+# fotos originais ficam só no computador: elas guardam o local onde foram tiradas
+fotos/*
+!fotos/foto-*.webp
+!fotos/cards/
