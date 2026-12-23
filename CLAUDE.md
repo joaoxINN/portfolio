@@ -8,7 +8,7 @@ Site de uma página só (`index.html`), sem framework e sem build. HTML, CSS e J
 - Um passo de cada vez. Espere a aprovação dele antes do próximo.
 
 ## Conceito
-"Madrugada": o João de costas, de moletom branco com capuz e headset preto, programando em três monitores. É quem trabalha de dia no atendimento e programa à noite. Só os objetos são em pontos; o fundo do site inteiro é preto com o azul só no centro (`--degrade`; no tema claro, branco com azul claro). O tema escuro é o padrão.
+"Madrugada": o João de costas, de moletom branco com capuz e headset preto, programando em três monitores. É quem trabalha de dia no atendimento e programa à noite. Só os objetos são em pontos; o fundo do site inteiro é preto com o azul só no centro (`--degrade`). O site é só escuro: o João mandou tirar o tema claro.
 - A cena precisa ser leve: as peças paradas são juntadas (`juntar`), as sombras são calculadas uma vez e a qualidade cai sozinha em computador fraco ou sem aceleração de vídeo (`NIVEIS`).
 - Monitores: esquerda mostra o projeto escolhido no menu, meio tem a foto que o João mandou (`FOTO_MONITOR`), direita tem os cards de fotos sempre passando (com o mouse em cima o boneco olha, clicar abre).
 - Fotos: `<article id="p-fotos">` abre duas fileiras de cards. A lista é `FOTOS` (arquivos na pasta `fotos/`) e `FOTOS_MINI` é a miniatura que aparece no monitor. `fotos/foto-XX.webp` é a grande e `fotos/cards/` tem a pequena, todas sem metadados. Os originais do João ficam na mesma pasta e não podem ir para o ar (guardam o local); o `.gitignore` já bloqueia.
@@ -18,7 +18,7 @@ Site de uma página só (`index.html`), sem framework e sem build. HTML, CSS e J
 - "Fale comigo": o globo com a linha do Git em pontos. Cada branch sai de um lugar do mundo e faz merge em Fortaleza; clicar no globo abre um. Escolhido pelo João entre as ideias de `ideias-contato.html` (é a 26). As mãos só aparecem na abertura quando o 3D não carrega.
 - Os desenhos em pontos ficam em `FORMAS`, no script. No computador, passar o mouse em um projeto do menu mostra o desenho dele no monitor da esquerda.
 - Os projetos não ficam na rolagem da página. Clicar em um faz a câmera entrar no monitor e abre o projeto por cima (`<dialog id="janela">`). Cada um tem link próprio, como `index.html#p-grc`.
-- Cantos da abertura: emoji do tema em cima à direita, "Projetos" e a lista deles embaixo à direita; Sobre mim, Fotos, Fale comigo e a hora embaixo à esquerda (e-mail e LinkedIn ficam só no "Fale comigo"). A letra é a Doto (matriz de pontos), a ideia 3 de `ideias-textos.html`. O João mandou tirar o bloco com nome e apresentação; o nome continua no `<h1 class="escondido">`, para leitor de tela e buscador.
+- Cantos da abertura: nada em cima; "Projetos" e a lista deles embaixo à direita; Sobre mim, Fotos, Fale comigo e a hora embaixo à esquerda (e-mail e LinkedIn ficam só no "Fale comigo"). A letra é a Doto (matriz de pontos), a ideia 3 de `ideias-textos.html`. O João mandou tirar o bloco com nome e apresentação; o nome continua no `<h1 class="escondido">`, para leitor de tela e buscador.
 - Para adicionar um projeto: um desenho em `FORMAS`, um item no menu e um `<article class="projeto">` dentro da janela.
 - O índice remissivo virou um dos projetos, com uma busca que diz onde a palavra aparece no site e acende ela.
 - Referências do João: jhey.dev (principal), seyi.dev, adhamdannaway.com e hyperstudio.org (mãos em pontos). Inspirar, não copiar.
