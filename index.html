@@ -57,14 +57,71 @@ dialog[open]{opacity:1}
 #fechar:hover{color:var(--faisca)}
 .projeto{padding:1.5rem 1.75rem 2rem}
 .projeto[hidden]{display:none}
-.projeto>.mono{padding-right:6rem}
-.projeto h2{font-size:clamp(2.9rem,9vw,9.5rem);line-height:.95;letter-spacing:-.06em;margin:clamp(1.5rem,3vw,2.5rem) 0 clamp(1.5rem,3vw,2.75rem) -.04em}
+.tecs{padding-right:6rem}
+.projeto h2{line-height:.95;letter-spacing:-.06em}
 .dentro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2rem clamp(2rem,6vw,6rem);align-items:start}
-.dentro canvas{width:min(100%,72vh);aspect-ratio:4/3;display:block}
+.dentro figure{min-width:0}
+.dentro pre{overflow-x:auto;padding:1.25rem 1.5rem;border:1px solid var(--fio);border-radius:14px;background:rgb(0 0 0/.45);color:var(--tinta);font-size:.875rem}
+.dentro figcaption{max-width:34rem;margin-top:1rem}
 .texto{max-width:34rem}
 .texto p+p{margin-top:1rem}
-.texto .primeiro{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.3;letter-spacing:-.015em}
+.primeiro{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.3;letter-spacing:-.015em}
 .proximo{margin-top:2.5rem}
+
+/* prévia: a tela grande e, ao lado, as funções que trocam a tela */
+.projeto{--tela:clamp(44%,(100svh - 18.5rem)*1.6,64%)} /* a tela encolhe para o conjunto caber na altura da janela */
+.topo{display:grid;grid-template-columns:var(--tela) minmax(0,1fr);gap:1rem clamp(1.5rem,3vw,3rem);align-items:end;margin:clamp(1rem,2vw,1.75rem) 0 clamp(1.25rem,2vw,2rem)}
+.topo h2{font-size:clamp(2.7rem,7vw,7.5rem);margin:0 0 0 -.04em}
+.mostra{display:grid;grid-template-columns:var(--tela) minmax(0,1fr);gap:1.5rem clamp(1.5rem,3vw,3rem)}
+.tela{display:block;position:relative;width:100%;align-self:start;border:1px solid var(--fio);border-radius:14px;overflow:hidden;cursor:zoom-in}
+.tela img{display:block;width:100%;height:auto;aspect-ratio:16/10}
+/* enquanto a pessoa desce, .preso fica parado e cada tela sobe por cima da anterior; o script dá a altura do .trilho */
+.preso{position:sticky}
+.tela img+img{position:absolute;inset:0}
+.tela img{transition:transform .5s cubic-bezier(.22,.8,.25,1)}
+.tela img.espera{transform:translateY(101%)}
+.funcoes{list-style:none;align-self:start}
+.funcoes button{display:block;position:relative;width:100%;padding:.75rem 0 .75rem 1rem;text-align:left;color:var(--suave);transition:color .25s}
+.funcoes button::before,.funcoes button::after{content:"";position:absolute;left:0;top:0;width:2px;height:100%;background:var(--fio)}
+.funcoes button::after{background:var(--faisca);transform-origin:top;transform:scaleY(var(--cheio,0))}
+.funcoes b{display:block;font-size:1.25rem;font-weight:500;line-height:1.3;letter-spacing:-.015em}
+.funcoes span{display:block;font-size:1rem;line-height:1.4}
+.funcoes button:hover b,.funcoes [aria-current]{color:var(--tinta)}
+.nota{margin-top:.75rem}
+.mais{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75rem clamp(1.5rem,3vw,3rem);margin-top:clamp(2rem,4vw,3.5rem)}
+.mais dt{font-size:1.25rem;font-weight:500;letter-spacing:-.015em}
+.mais dd{max-width:26rem;color:var(--suave);text-wrap:pretty}
+.mais dd a{color:var(--tinta)}
+
+/* Gerentinho para testar: as cores são as do sistema */
+.gerentinho{display:flex;flex-direction:column;min-height:26rem;border:1px solid var(--fio);border-radius:14px;overflow:hidden;background:#1b1a16;color:#f5f5f0;font-size:1rem;line-height:1.45}
+.gerentinho>p{padding:.8rem 1rem;background:#111113}
+.gerentinho b{font-weight:500}
+.gerentinho>p span{display:block;font-size:.875rem;color:#b3b0a6}
+.conversa{flex:1 1 0;min-height:12rem;overflow-y:auto;display:flex;flex-direction:column;gap:.7rem;padding:1rem}
+.conversa div{max-width:92%;padding:.65rem .85rem;border-radius:14px;background:#111110}
+.conversa .eu{align-self:flex-end;background:#0c0c0e}
+.conversa em{display:block;width:fit-content;margin-bottom:.35rem;padding:.1rem .6rem;border-radius:9px;background:#2a2923;font-style:normal;font-size:.8125rem;font-weight:500}
+.perguntas{display:flex;flex-wrap:wrap;gap:.5rem;padding:.8rem 1rem 1rem}
+.perguntas button{padding:.45rem .85rem;border-radius:14px;background:#ffc800;color:#111;font-size:.9375rem;line-height:1.3;text-align:left}
+.perguntas button:hover{background:#ffd94d}
+
+/* o programa do índice, com os três arquivos abertos */
+.ide{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr);border:1px solid var(--fio);border-radius:14px;overflow:hidden;background:rgb(0 0 0/.45);color:var(--tinta);font-size:.9375rem;line-height:1.75rem}
+.arquivo+.arquivo{border-left:1px solid var(--fio)}
+.arquivo>label,.arquivo>p{display:block;padding:.5rem 1rem;border-bottom:1px solid var(--fio);color:var(--suave);font-size:.8125rem}
+.linhas{position:relative;max-height:24rem;overflow-y:auto;padding:.6rem 0}
+.linhas ol{position:absolute;inset:.6rem 0 auto;list-style:none;color:var(--suave)}
+.linhas li{height:1.75rem;padding-left:1rem;transition:background .15s}
+.linhas li.acesa{background:rgb(255 77 0/.28);color:var(--tinta)}
+.linhas textarea{position:relative;display:block;width:100%;min-height:21rem;padding:0 1rem 0 3.25rem;border:0;resize:none;overflow:auto hidden;scrollbar-width:none;background:none;color:inherit;font:inherit;white-space:pre}
+.linhas textarea:focus-visible{outline-offset:-2px}
+#ideSaida{list-style:none;padding:.6rem 0;max-height:24rem;overflow-y:auto}
+#ideSaida button,#ideSaida span{display:block;width:100%;padding:0 1rem;text-align:left;overflow-wrap:anywhere}
+#ideSaida span{color:var(--suave)}
+#ideSaida i{font-style:normal;color:var(--faisca)}
+#ideSaida button:hover,#ideSaida button:focus-visible{background:rgb(255 77 0/.28);outline:0}
+.ide+.nota+.dentro{margin-top:clamp(2rem,4vw,3.5rem)}
 
 /* fotos: duas fileiras de cards que andam em sentidos opostos */
 #p-fotos h2{font-size:clamp(2.6rem,5vw,5rem);margin:clamp(.75rem,1.6vw,1.5rem) 0 clamp(1rem,2vw,1.75rem) -.03em}
@@ -144,10 +201,25 @@ dialog[open]{opacity:1}
  .projeto{padding:1.25rem}
  .fileira{margin-inline:-1.25rem}
  .contato{min-height:46rem;padding-top:3rem}
- .dentro canvas{width:min(100%,22rem)}
- .dentro{grid-template-columns:minmax(0,1fr)}
+ .dentro,.topo,.mostra,.mais{grid-template-columns:minmax(0,1fr)}
+ .mais{gap:1.25rem}
+ /* no celular só a função da vez mostra o texto, para tudo caber com a página travada */
+ .preso .mostra{gap:1rem}
+ .funcoes button{padding:.35rem 0 .35rem 1rem}
+ .funcoes b{font-size:1.125rem}
+ .preso .funcoes span{height:4.2em;overflow:hidden}
+ .preso .funcoes button:not([aria-current]) span{height:0}
+ .ide{grid-template-columns:minmax(0,1fr)}
+ .arquivo+.arquivo{border-left:0;border-top:1px solid var(--fio)}
+ .linhas textarea{min-height:0}
+ /* tela de computador no celular: ampliada fica alta e desliza de lado */
+ #ampliada.larga{overflow-x:auto;justify-items:start}
+ #ampliada.larga img{max-width:none;height:58svh;align-self:center}
+ #ampliada.larga p{position:sticky;left:0;width:calc(100vw - 2rem)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}dialog{transition:none}}
+/* tela baixa: tudo mais junto, para o conjunto travado caber inteiro */
+@media(min-width:821px) and (max-height:800px){.topo{margin:.9rem 0 1.1rem}.topo .primeiro{font-size:1.35rem}.funcoes button{padding:.4rem 0 .4rem 1rem}.funcoes b{font-size:1.125rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}dialog,.tela img,.funcoes button{transition:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"}}</script>
 </head>
@@ -231,57 +303,143 @@ dialog[open]{opacity:1}
 <!-- Cada projeto abre aqui, por cima da página -->
 <dialog id="janela" aria-label="Projeto">
   <button class="mono" id="fechar" type="button">fechar ✕</button>
-  <article class="projeto" id="p-grc" aria-label="TOP UP GRC" hidden>
-    <p class="mono">JavaScript, HTML, Tailwind CSS, Supabase (PostgreSQL), Vercel</p>
-    <h2>TOP UP GRC</h2>
-    <div class="dentro">
-      <canvas data-forma="contrato" role="img" aria-label="Um contrato assinado, desenhado em pontos"></canvas>
-      <div class="texto">
+  <article class="projeto" id="p-grc" data-forma="contrato" aria-label="TOP UP GRC" hidden>
+    <div class="trilho">
+     <div class="preso">
+      <p class="mono tecs">JavaScript, HTML, Tailwind CSS, Supabase (PostgreSQL), Vercel</p>
+      <div class="topo">
+        <h2>TOP UP GRC</h2>
         <p class="primeiro">Sistema web de gestão de contratos, pensado para as 24 unidades de uma rede de academias. Está em fase de testes.</p>
-        <p>Calcula cancelamento, congelamento e valores proporcionais de cada plano. Gera os documentos em PDF e as mensagens de WhatsApp de forma automática.</p>
-        <p>Tem login, permissões por cargo e registro de auditoria, com triggers no banco de dados. Um <a href="#p-chat">chat com IA</a> ajuda a recepção com as regras.</p>
       </div>
+      <div class="mostra">
+        <button class="tela" type="button" aria-label="Ampliar a tela"><img src="telas/grc-congelamento.webp" width="1600" height="1000" loading="lazy" alt=""></button>
+        <ul class="funcoes">
+          <li><button type="button" data-tela="grc-congelamento"><b>Congelamento</b> <span>Preenche os dados e o termo oficial aparece ao lado, com cada regra conferida.</span></button></li>
+          <li><button type="button" data-tela="grc-cancelamento"><b>Cancelamento</b> <span>Apura a permanência e o aviso prévio e gera o termo com canhoto.</span></button></li>
+          <li><button type="button" data-tela="grc-dashboard"><b>Dashboard</b> <span>Protocolos, evolução, motivos e exceções do período, para o gerente.</span></button></li>
+          <li><button type="button" data-tela="grc-aprovacoes"><b>Aprovações</b> <span>Pedido fora da regra vai para o gerente aprovar ou recusar.</span></button></li>
+          <li><button type="button" data-tela="grc-historico"><b>Históricos</b> <span>Busca, filtra, abre o PDF de novo e exporta em CSV.</span></button></li>
+        </ul>
+      </div>
+      <p class="mono nota">telas do sistema com nomes, CPFs e números inventados. Clique para ampliar.</p>
+     </div>
     </div>
+    <dl class="mais">
+      <div><dt>Pro rata</dt><dd>Calcula o valor proporcional dos dias quando o aluno muda o vencimento.</dd></div>
+      <div><dt>PDF e WhatsApp</dt><dd>Gera o documento em PDF e a mensagem pronta para enviar.</dd></div>
+      <div><dt>Cargos</dt><dd>Recepção, gerente e DEV. Cada unidade só vê os próprios dados.</dd></div>
+      <div><dt>Auditoria</dt><dd>Cada operação fica registrada, com triggers no banco de dados.</dd></div>
+      <div><dt>Dias úteis</dt><dd>Conta os prazos com os feriados de cada unidade.</dd></div>
+      <div><dt>Assistente</dt><dd>Um <a href="#p-chat">chat com IA</a> ajuda a recepção com as regras.</dd></div>
+    </dl>
     <p class="proximo"><span class="mono">próximo projeto</span><br><a href="#p-marmokle">Marmokle</a></p>
   </article>
 
-  <article class="projeto" id="p-marmokle" aria-label="Marmokle" hidden>
-    <p class="mono">React, Vite, Supabase</p>
-    <h2>Marmokle</h2>
-    <div class="dentro">
-      <canvas data-forma="prato" role="img" aria-label="Um prato de macarrão com um garfo ao lado, desenhado em pontos"></canvas>
-      <div class="texto">
+  <article class="projeto" id="p-marmokle" data-forma="prato" aria-label="Marmokle" hidden>
+    <div class="trilho">
+     <div class="preso">
+      <p class="mono tecs">React, Vite, Supabase</p>
+      <div class="topo">
+        <h2>Marmokle</h2>
         <p class="primeiro">Site de pedidos para uma marca de marmitas fitness, com duas linhas: LeveFit e Muscle. Está prestes a entrar em uso.</p>
-        <p>O cliente monta o pacote, vê a informação nutricional de cada prato e finaliza com a mensagem de WhatsApp já pronta.</p>
-        <p>Do outro lado, um painel com login reúne pedidos, produção, cardápio, clientes, cupons, frete e relatório.</p>
-        <p>Próximo passo planejado: um chat com IA para tirar dúvidas sobre os pratos.</p>
       </div>
+      <div class="mostra">
+        <button class="tela" type="button" aria-label="Ampliar a tela"><img src="telas/mar-loja.webp" width="1600" height="1000" loading="lazy" alt=""></button>
+        <ul class="funcoes">
+          <li><button type="button" data-tela="mar-loja"><b>Pacotes e cardápio</b> <span>O cliente escolhe a linha, o tamanho do pacote e os pratos.</span></button></li>
+          <li><button type="button" data-tela="mar-prato"><b>Informação nutricional</b> <span>Calorias, proteínas e alérgenos de cada prato, por linha.</span></button></li>
+          <li><button type="button" data-tela="mar-carrinho"><b>Carrinho</b> <span>Entrega ou retirada, cupom e pagamento. Finaliza com a mensagem de WhatsApp pronta.</span></button></li>
+          <li><button type="button" data-tela="mar-painel"><b>Painel</b> <span>Vendas do dia, linhas do mês e pratos em alta.</span></button></li>
+          <li><button type="button" data-tela="mar-pedidos"><b>Pedidos</b> <span>Chegam ao vivo e vão de novo a em preparo e entregue.</span></button></li>
+          <li><button type="button" data-tela="mar-producao"><b>Produção</b> <span>Soma os pedidos abertos e diz o que a cozinha precisa fazer.</span></button></li>
+        </ul>
+      </div>
+      <p class="mono nota">telas do sistema com clientes, pedidos e valores de exemplo. Clique para ampliar.</p>
+     </div>
     </div>
+    <dl class="mais">
+      <div><dt>Frete</dt><dd>Calculado pelo bairro, a partir do CEP.</dd></div>
+      <div><dt>Cupons</dt><dd>Criados no painel e conferidos na hora do pedido.</dd></div>
+      <div><dt>Esgotado hoje</dt><dd>O painel marca o prato e o site avisa o cliente na hora.</dd></div>
+      <div><dt>Pedir de novo</dt><dd>Refaz o último pedido com um clique.</dd></div>
+      <div><dt>Comanda e relatório</dt><dd>Imprime a comanda e mostra faturamento e ticket médio.</dd></div>
+      <div><dt>Próximo passo</dt><dd>Planejado: um chat com IA para tirar dúvidas sobre os pratos.</dd></div>
+    </dl>
     <p class="proximo"><span class="mono">próximo projeto</span><br><a href="#p-chat">Chat com IA</a></p>
   </article>
 
-  <article class="projeto" id="p-chat" aria-label="Chat com IA" hidden>
-    <p class="mono">TypeScript, Supabase Edge Functions, Groq, Gemini</p>
-    <h2>Chat com IA</h2>
-    <div class="dentro">
-      <canvas data-forma="chat" role="img" aria-label="Dois balões de conversa, desenhados em pontos"></canvas>
-      <div class="texto">
-        <p class="primeiro">Gerentinho, o assistente que tira dúvidas da recepção dentro do TOP UP GRC.</p>
-        <p>As perguntas frequentes têm resposta pronta. As outras vão para uma IA, com uma segunda de reserva caso a primeira falhe.</p>
-        <p>Ele explica as regras de congelamento e cancelamento e avisa quando o caso precisa do gerente. Só funcionário com login pode usar.</p>
-      </div>
+  <article class="projeto" id="p-chat" data-forma="chat" aria-label="Chat com IA" hidden>
+    <p class="mono tecs">TypeScript, Supabase Edge Functions, Groq, Gemini</p>
+    <div class="topo">
+      <h2>Chat com IA</h2>
+      <p class="primeiro">Gerentinho, o assistente que tira dúvidas da recepção dentro do TOP UP GRC. Teste com uma das perguntas prontas.</p>
     </div>
+    <div class="mostra">
+      <button class="tela" type="button" aria-label="Ampliar a tela"><img src="telas/chat-tela.webp" width="1600" height="1000" loading="lazy" alt="O Gerentinho aberto dentro do TOP UP GRC, com dados inventados"></button>
+      <section class="gerentinho" aria-label="Gerentinho, para testar" data-fora>
+        <p><b>Gerentinho</b><span>Apoio quando o gerente não responde</span></p>
+        <div class="conversa" role="log" tabindex="0" aria-label="Conversa"></div>
+        <div class="perguntas"></div>
+      </section>
+    </div>
+    <p class="mono nota">aqui só funcionam as respostas prontas. No sistema, dá para digitar qualquer dúvida.</p>
+    <dl class="mais">
+      <div><dt>1. Pergunta frequente</dt><dd>Tem resposta pronta: sai na hora, sem gastar IA.</dd></div>
+      <div><dt>2. Outra dúvida</dt><dd>Vai para a IA no Groq, que recebe as regras de congelamento e cancelamento.</dd></div>
+      <div><dt>3. Falhou?</dt><dd>O Gemini responde no lugar, como reserva.</dd></div>
+      <div><dt>Quem resolve</dt><dd>Cada resposta diz se a recepção resolve ou se precisa do gerente.</dd></div>
+      <div><dt>Acesso</dt><dd>Só funcionário com login pode usar.</dd></div>
+      <div><dt>Limite</dt><dd>30 perguntas por hora para cada funcionário.</dd></div>
+    </dl>
     <p class="proximo"><span class="mono">próximo projeto</span><br><a href="#p-indice">Índice em Java</a></p>
   </article>
 
-  <article class="projeto" id="p-indice" aria-label="Índice em Java" hidden>
-    <p class="mono">Java, HashMap, trabalho em equipe da Unifor</p>
-    <h2>Índice em Java</h2>
+  <article class="projeto" id="p-indice" data-forma="indice" aria-label="Índice em Java" hidden>
+    <p class="mono tecs">Java, HashMap, trabalho em equipe da Unifor</p>
+    <div class="topo">
+      <h2>Índice em Java</h2>
+      <p class="primeiro">Programa que lê um texto e lista as linhas em que cada palavra-chave aparece. Mude o texto ou as palavras e veja o índice se refazer.</p>
+    </div>
+    <div class="ide mono" data-fora>
+      <div class="arquivo"><label for="ideTexto">arquivoTexto.txt</label><div class="linhas"><ol aria-hidden="true"></ol><textarea id="ideTexto" wrap="off" spellcheck="false" autocomplete="off">“Good programming is not
+learned from generalities, but by
+seeing how significant
+programs can be made clean,
+easy to read, easy to maintain
+and modify,
+human-engineered, efficient,
+and reliable, by the
+application of common sense
+and
+
+by the use of good programming practices.”</textarea></div></div>
+      <div class="arquivo"><label for="ideChaves">PalavrasChave.txt</label><div class="linhas"><ol aria-hidden="true"></ol><textarea id="ideChaves" wrap="off" spellcheck="false" autocomplete="off">and
+be
+by
+easy
+human-engineered
+programming
+programs
+to</textarea></div></div>
+      <div class="arquivo"><p>indice_remissivo.txt</p><ul id="ideSaida"></ul></div>
+    </div>
+    <p class="mono nota">o programa é em Java; esta demonstração refaz a mesma ideia em JavaScript. O texto é o exemplo do trabalho.</p>
     <div class="dentro">
-      <canvas data-forma="indice" role="img" aria-label="Uma página com uma linha acesa, desenhada em pontos"></canvas>
+      <figure>
+        <pre class="mono" tabindex="0" aria-label="Trecho do código em Java" data-fora><code>while ((linha = br.readLine()) != null) {
+    String[] palavras = linha.split("\\s+");
+    ...
+    for (String palavra : palavrasNaLinha) {
+        Palavra p = tabelaHash
+            .computeIfAbsent(palavra, Palavra::new);
+        p.adicionarOcorrencia(numeroLinha);
+    }
+    numeroLinha++;
+}</code></pre>
+        <figcaption>O HashMap acha a palavra direto, sem percorrer a lista. Um TreeSet guarda as linhas já em ordem e sem repetir.</figcaption>
+      </figure>
       <div class="texto">
-        <p class="primeiro">Programa que lê um texto e lista as linhas em que cada palavra-chave aparece, usando HashMap.</p>
-        <p>Teste a ideia aqui, refeita em JavaScript: a busca diz onde a palavra aparece no site e acende ela lá.</p>
+        <p>A mesma ideia no site inteiro: a busca diz onde a palavra aparece e acende ela lá.</p>
         <div class="busca" data-fora>
           <label class="mono" for="busca">procure uma palavra neste site</label>
           <input id="busca" type="search" autocomplete="off" spellcheck="false">
@@ -295,7 +453,7 @@ dialog[open]{opacity:1}
 
   <!-- Os cards entram sozinhos, a partir da lista FOTOS do script -->
   <article class="projeto" id="p-fotos" data-forma="fotos" aria-label="Fotos" hidden>
-    <p class="mono">fotografia e filmagem</p>
+    <p class="mono tecs">fotografia e filmagem</p>
     <h2>Fotos</h2>
     <div class="fileira"><div></div></div>
     <div class="fileira"><div></div></div>
@@ -771,17 +929,16 @@ const figura = cv => {
   const pedir = () => { if (!pedido) pedido = requestAnimationFrame(desenhar); };
   if (!parado) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { ini = performance.now(); o.disconnect(); pedir(); } }, { threshold: .3 }).observe(cv);
   new ResizeObserver(pedir).observe(cv);
-  cv.denovo = () => { if (!parado) { ini = performance.now(); pedir(); } };
   return pedir;
 };
-document.querySelectorAll("canvas[data-forma]").forEach(figura);
 // sem internet ou sem 3D, a abertura mostra as mãos em pontos
 madrugada().catch(e => { console.warn("Abertura em 3D não carregou:", e); const c = document.createElement("canvas"); c.dataset.forma = "maos"; c.className = "reserva"; document.getElementById("cena").replaceWith(c); figura(c); });
 
 // ===== Fotos: cards que andam sozinhos, dá para arrastar e clicar para ampliar =====
 const paredeDeFotos = (() => {
-  const grande = document.getElementById("ampliada"), [ant, prox, sai] = grande.querySelectorAll("button"), img = grande.querySelector("img"), conta = grande.querySelector("span"); let qual = 0, ligada = false, pedido = 0, antes = 0;
-  const ver = i => { qual = (i + FOTOS.length) % FOTOS.length; img.src = "fotos/" + FOTOS[qual].arquivo; img.alt = FOTOS[qual].sobre; conta.textContent = `${qual + 1} de ${FOTOS.length}`; if (!grande.open) grande.showModal(); };
+  const grande = document.getElementById("ampliada"), [ant, prox, sai] = grande.querySelectorAll("button"), img = grande.querySelector("img"), conta = grande.querySelector("span"); let qual = 0, ligada = false, pedido = 0, antes = 0, album = FOTOS, pasta = "fotos/";
+  const ver = i => { qual = (i + album.length) % album.length; img.src = pasta + album[qual].arquivo; img.alt = album[qual].sobre; conta.textContent = album.length > 1 ? `${qual + 1} de ${album.length}` : ""; ant.hidden = prox.hidden = album.length < 2; if (!grande.open) grande.showModal(); };
+  const verDe = (i, a, p) => { album = a; pasta = p; grande.classList.toggle("larga", a !== FOTOS); grande.setAttribute("aria-label", a === FOTOS ? "Foto ampliada" : "Tela ampliada"); ver(i); };
   ant.onclick = () => ver(qual - 1); prox.onclick = () => ver(qual + 1); sai.onclick = () => grande.close(); grande.onclick = e => { if (e.target === grande) grande.close(); };
   grande.addEventListener("keydown", e => { if (e.key === "ArrowLeft") ver(qual - 1); if (e.key === "ArrowRight") ver(qual + 1); });
   const metade = Math.ceil(FOTOS.length / 2);
@@ -796,14 +953,61 @@ const paredeDeFotos = (() => {
     el.addEventListener("pointerdown", e => { if (!e.button) f.mao = { x: e.clientX, andou: 0 }; });
     el.addEventListener("pointermove", e => { if (!f.mao) return; const d = e.clientX - f.mao.x; f.mao.x = e.clientX; f.mao.andou += Math.abs(d); if (f.mao.andou > 6 && !el.hasPointerCapture(e.pointerId)) el.setPointerCapture(e.pointerId); f.impulso = d * 40; f.move(d); });
     for (const n of ["pointerup", "pointercancel"]) el.addEventListener(n, () => { f.arrastou = f.mao?.andou > 6; f.mao = null; });
-    el.addEventListener("click", e => { const b = e.target.closest("button"); if (b && !(e.detail && f.arrastou)) ver(+b.dataset.i); });
+    el.addEventListener("click", e => { const b = e.target.closest("button"); if (b && !(e.detail && f.arrastou)) verDe(+b.dataset.i, FOTOS, "fotos/"); });
     el.addEventListener("focusin", e => { if (!e.target.matches(":focus-visible")) return; f.foco = true; f.x = 0; el.scrollLeft = 0; f.move(Math.min(0, el.clientWidth / 2 - e.target.offsetLeft - e.target.offsetWidth / 2)); }); el.addEventListener("focusout", () => f.foco = false);
     new ResizeObserver(() => el.clientWidth && f.monta()).observe(el); return f;
   });
   const passo = ms => { pedido = 0; if (!ligada) return; pedido = requestAnimationFrame(passo); const dt = Math.min(.05, (ms - antes) / 1000); antes = ms; if (grande.open) return;
     for (const f of fileiras) { if (f.mao) continue; f.impulso *= Math.exp(-dt * 3.5); const v = (parado || f.para || f.foco ? 0 : f.v) + (parado ? 0 : f.impulso); if (Math.abs(v) > .5) f.move(v * dt); } };
-  return q => { ligada = q; if (q && !pedido) { antes = performance.now(); pedido = requestAnimationFrame(passo); } };
+  return Object.assign(q => { ligada = q; if (q && !pedido) { antes = performance.now(); pedido = requestAnimationFrame(passo); } }, { verDe });
 })();
+
+// ===== Prévia dos projetos: a página trava e a rolagem troca as telas =====
+document.querySelectorAll(".mostra").forEach(m => {
+  const janela = document.getElementById("janela"), tela = m.querySelector(".tela"), img = tela.querySelector("img"), bs = [...m.querySelectorAll("[data-tela]")], nome = m.closest(".projeto").getAttribute("aria-label");
+  if (!bs.length) { tela.onclick = () => paredeDeFotos.verDe(0, [{ arquivo: img.getAttribute("src").slice(6), sobre: img.alt }], "telas/"); return; }
+  const album = bs.map(b => ({ arquivo: b.dataset.tela + ".webp", sobre: `Tela de ${b.querySelector("b").textContent} do ${nome}, com dados inventados` }));
+  const imgs = album.map((a, i) => { const x = i ? new Image(1600, 1000) : img; x.alt = ""; if (i) { x.dataset.src = "telas/" + a.arquivo; tela.append(x); } return x; });
+  const trilho = m.closest(".trilho"), preso = trilho.firstElementChild; let qual = -1, passo = 1, comeco = 0;
+  const mostra = i => { if (i === qual) return; qual = i; imgs.forEach((x, k) => x.classList.toggle("espera", k > i)); tela.setAttribute("aria-label", "Ampliar: " + album[i].sobre); bs.forEach((b, k) => k === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")); };
+  const rola = () => { if (!trilho.offsetHeight) return; const p = Math.max(0, Math.min(bs.length, (janela.scrollTop - comeco) / passo)); mostra(Math.min(bs.length - 1, Math.floor(p))); bs.forEach((b, k) => b.style.setProperty("--cheio", Math.max(0, Math.min(1, p - k)).toFixed(3))); };
+  // trava com o fim do conjunto à vista: em janela baixa, o título sobe antes de travar
+  const mede = () => { if (!trilho.offsetHeight) return; const alto = janela.clientHeight, topo = Math.min(24, alto - preso.offsetHeight - 16); passo = alto * .55; preso.style.top = topo + "px"; trilho.style.height = preso.offsetHeight + passo * bs.length + "px"; comeco = trilho.offsetTop - topo; rola(); };
+  janela.addEventListener("scroll", rola, { passive: true }); const ro = new ResizeObserver(() => { imgs.forEach(x => { if (x.dataset.src && trilho.offsetHeight) { x.src = x.dataset.src; delete x.dataset.src; } }); mede(); }); ro.observe(preso); ro.observe(janela);
+  bs.forEach((b, i) => b.onclick = () => janela.scrollTo({ top: comeco + passo * (i + .5), behavior: parado ? "auto" : "smooth" }));
+  tela.onclick = () => paredeDeFotos.verDe(qual, album, "telas/");
+});
+
+// ===== Gerentinho para testar: as respostas prontas são as do sistema =====
+{
+  const PRONTAS = [
+    ["Posso fazer ou chamo o gerente?", "A recepção resolve tudo o que não exige exceção às regras dos termos. Se o pedido quebra alguma regra (pendência, prazo menor que 10 dias corridos, data em dia não útil, isenção de multa, extensão de congelamento), é decisão do gerente: chame pelo WhatsApp. Se ele demorar, avise o cliente que o caso foi encaminhado e que aguarda resposta do setor responsável."],
+    ["Qual a regra de congelamento?", "Antecedência mínima de 10 dias corridos. Se a data cair em sábado, domingo ou feriado, só é efetivada no próximo dia útil (o escritório não abre), então pode levar 11, 12 ou 13 dias corridos. Sem carência, multa ou taxa. Padrão de 30 dias; com atestado ou comprovação até 90 dias e, dependendo do motivo, até 6 meses em 1 ano. Motivo financeiro: apenas 1 mês. Aluno com pendência só congela com exceção do gerente."],
+    ["O que conta como dia útil?", "Dia útil é de segunda a sexta. Sábado, domingo e feriado não contam, porque o escritório fecha nesses dias, mesmo com a academia aberta. Data que cair em dia não útil vai para o próximo dia útil, salvo exceção aprovada pelo gerente."]
+  ];
+  const lista = document.querySelector(".conversa"), botoes = document.querySelector(".perguntas");
+  const fala = (texto, eu, tag) => { const d = document.createElement("div"); if (eu) d.className = "eu"; if (tag) { const e = document.createElement("em"); e.textContent = "Recepção resolve"; d.append(e); } d.append(texto); lista.append(d); return d; };
+  fala("Oi! Eu sou o Gerentinho. Posso te ajudar a saber se você resolve o caso sozinho ou se precisa do gerente, e a relembrar as regras.");
+  PRONTAS.forEach(([p, r]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = p; b.onclick = () => { const eu = fala(p, true); fala(r, false, true); lista.scrollTop = eu.offsetTop - lista.offsetTop - 12; }; botoes.append(b); });
+}
+
+// ===== Índice: a mesma lógica do programa em Java =====
+{
+  const texto = document.getElementById("ideTexto"), chaves = document.getElementById("ideChaves"), saida = document.getElementById("ideSaida");
+  const normaliza = p => p.toLowerCase().replace(/[^\p{L}\p{N}-]/gu, "");
+  const numera = t => { const n = t.value.split("\n").length; t.style.height = n * 1.75 + "rem"; t.previousElementSibling.replaceChildren(...Array.from({ length: n }, (_, i) => { const li = document.createElement("li"); li.textContent = i + 1; return li; })); };
+  const acende = ls => [...texto.previousElementSibling.children].forEach((li, i) => li.classList.toggle("acesa", ls.includes(i + 1)));
+  function indexar() {
+    const tabela = new Map();
+    texto.value.split("\n").forEach((linha, i) => { for (const p of new Set(linha.split(/\s+/).map(normaliza).filter(Boolean))) tabela.set(p, [...(tabela.get(p) || []), i + 1]); });
+    saida.replaceChildren(...[...new Set(chaves.value.split("\n").map(normaliza).filter(Boolean))].map(p => {
+      const li = document.createElement("li"), ls = tabela.get(p), e = document.createElement(ls ? "button" : "span");
+      if (ls) { const n = document.createElement("i"); n.textContent = ls.join(" "); e.type = "button"; e.append(p + " ", n); e.onpointerenter = e.onfocus = e.onclick = () => acende(ls); e.onpointerleave = e.onblur = () => acende([]); } else e.textContent = p + " não aparece";
+      li.append(e); return li; }));
+    numera(texto); numera(chaves);
+  }
+  texto.oninput = chaves.oninput = indexar; indexar();
+}
 
 // ===== Fale comigo: o globo com a linha do Git =====
 {
@@ -876,7 +1080,7 @@ const projetoDe = h => h.startsWith("#p-") ? document.getElementById(h.slice(1))
 let abrindo = false;
 function mostrarProjeto(art) {
   janela.querySelectorAll(".projeto").forEach(p => p.hidden = p !== art); janela.setAttribute("aria-label", art.getAttribute("aria-label"));
-  if (!janela.open) janela.showModal(); janela.scrollTop = 0; art.querySelector("canvas")?.denovo?.(); paredeDeFotos(art.id === "p-fotos");
+  if (!janela.open) janela.showModal(); janela.scrollTop = 0; paredeDeFotos(art.id === "p-fotos");
 }
 async function seguirLink() { // deixa a janela de acordo com o endereço da página
   const art = projetoDe(location.hash);
@@ -886,7 +1090,7 @@ async function seguirLink() { // deixa a janela de acordo com o endereço da pá
 async function abrir(hash) {
   const art = projetoDe(hash); if (!art || abrindo) return;
   if (janela.open) history.replaceState(history.state, "", hash); // de um projeto para outro: o "voltar" fecha tudo
-  else { abrindo = true; await abertura.entrar((art.dataset.forma ? art : art.querySelector("canvas")).dataset.forma); abrindo = false; history.pushState({ daqui: true }, "", hash); }
+  else { abrindo = true; await abertura.entrar(art.dataset.forma); abrindo = false; history.pushState({ daqui: true }, "", hash); }
   mostrarProjeto(art);
 }
 function fechar() { if (history.state?.daqui) history.back(); else { history.replaceState(null, "", location.pathname + location.search); seguirLink(); } }

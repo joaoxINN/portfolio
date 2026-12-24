@@ -19,7 +19,10 @@ Site de uma página só (`index.html`), sem framework e sem build. HTML, CSS e J
 - Os desenhos em pontos ficam em `FORMAS`, no script. No computador, passar o mouse em um projeto do menu mostra o desenho dele no monitor da esquerda.
 - Os projetos não ficam na rolagem da página. Clicar em um faz a câmera entrar no monitor e abre o projeto por cima (`<dialog id="janela">`). Cada um tem link próprio, como `index.html#p-grc`.
 - Cantos da abertura: nada em cima; "Projetos" e a lista deles embaixo à direita; Sobre mim, Fotos, Fale comigo e a hora embaixo à esquerda (e-mail e LinkedIn ficam só no "Fale comigo"). A letra é a Doto (matriz de pontos), a ideia 3 de `ideias-textos.html`. O João mandou tirar o bloco com nome e apresentação; o nome continua no `<h1 class="escondido">`, para leitor de tela e buscador.
-- Para adicionar um projeto: um desenho em `FORMAS`, um item no menu e um `<article class="projeto">` dentro da janela.
+- Cada projeto abre com prévia (pedido do João): a tela grande e, ao lado, a lista de funções; a página trava e, conforme desce, cada tela sobe por cima da anterior e a linha laranja da lista enche (ideia do "Como começar" de topupacademia.com.br); clicar em uma função vai até a tela dela, clicar na tela amplia. As imagens ficam em `telas/` e são dos sistemas de verdade, abertos no computador com o banco trocado por dados inventados (nomes como "Marina Exemplo" e "Unidade Exemplo"). Nunca usar tela com dado real.
+- No Chat com IA dá para testar o Gerentinho, só com as respostas prontas do sistema. No Índice em Java o programa roda na página, refeito em JavaScript: mudar o texto ou as palavras refaz o índice.
+- O que está em `[data-fora]` não entra na busca do site.
+- Para adicionar um projeto: um desenho em `FORMAS`, um item no menu e um `<article class="projeto" data-forma="...">` dentro da janela, com a `.mostra` (tela e funções) e as imagens em `telas/`.
 - O índice remissivo virou um dos projetos, com uma busca que diz onde a palavra aparece no site e acende ela.
 - Referências do João: jhey.dev (principal), seyi.dev, adhamdannaway.com e hyperstudio.org (mãos em pontos). Inspirar, não copiar.
 - Na parede, dos lados do quadro: prateleira (câmera, capacete e controle) à esquerda e janela com a lua e o mar à direita. Escolhidas pelo João em `ideias-parede.html`, que tem 30 ideias.
@@ -36,5 +39,5 @@ Site de uma página só (`index.html`), sem framework e sem build. HTML, CSS e J
 ## Falta fazer
 1. João revisar os textos.
 2. Atualizar o texto do Marmokle quando ele entrar em uso e quando a IA ficar pronta.
-3. Criar o repositório no GitHub e colocar o link no site.
+3. Colocar no site o link do repositório (já existe: github.com/joaoxINN/portfolio).
 4. Publicar na Vercel.
