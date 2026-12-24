@@ -151,19 +151,20 @@ dialog[open]{opacity:1}
 
 /* três partes: atendimento, sobre mim e código */
 .metades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--fio);border-bottom:1px solid var(--fio)}
-.metade{padding:clamp(3rem,6vw,6.5rem) clamp(1.25rem,2.7vw,3.25rem)}
+.metade{--bloco:34rem;padding:clamp(2.5rem,4.5vw,5rem) clamp(1.25rem,2.7vw,3.25rem)}
+/* o bloco de código fica no meio da coluna; as linhas continuam alinhadas à esquerda, com recuo */
+.metade>:not(h2){max-width:var(--bloco);margin-inline:auto}
 .metade+.metade{border-left:1px solid var(--fio)}
-.metade>h2{font-size:clamp(2.3rem,4.1vw,5rem);line-height:1;letter-spacing:-.055em;margin-bottom:clamp(2rem,5vw,4.5rem)}
+.metade>h2{text-align:center;font-size:clamp(2.3rem,4.1vw,5rem);line-height:1;letter-spacing:-.055em;margin-bottom:clamp(1.75rem,2.8vw,3rem)}
 .tag{font:400 .875rem/1.65 "DM Mono",ui-monospace,Consolas,monospace;color:var(--suave);overflow-wrap:anywhere}
 .tag b{font-weight:400;color:var(--tinta)}
-.item{max-width:32rem}
-.item+.item{margin-top:2.25rem}
-.item>div{padding:.5rem 0 .5rem 1.5rem}
-.item h3{font-size:1.5rem;line-height:1.25;letter-spacing:-.02em;margin-bottom:.35rem}
-.fecha{margin-top:2.5rem}
-.sei>div{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:0 1rem;align-items:baseline;padding:.6rem 0}
+.item+.item{margin-top:1.5rem}
+.item>div{padding:.3rem 0 .3rem 1.5rem}
+.item h3,.item .lema{font-size:1.5rem;font-weight:500;line-height:1.25;letter-spacing:-.02em;margin-bottom:.35rem}
+.metade>.fecha{margin-top:1.25rem}
+.sei>div{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:0 1rem;align-items:baseline;padding:.35rem 0}
 .sei dd{font-size:1.25rem;line-height:1.35;letter-spacing:-.01em}
-.sei dd+dd{grid-column:2;margin-top:.5rem}
+.sei dd+dd{grid-column:2;margin-top:.25rem}
 .sei small{display:block;font-size:1rem;letter-spacing:0;opacity:.75}
 /* logos: brancos parados, com a cor oficial quando o mouse passa (no celular, ao tocar) */
 .logos{display:flex;flex-wrap:wrap;gap:.35rem 1.15rem;list-style:none}
@@ -173,8 +174,7 @@ dialog[open]{opacity:1}
 .logo img+img,.logos li:hover img:first-child{opacity:0}
 .logos li:hover img+img{opacity:1}
 
-#sobre p+p{margin-top:.8rem}
-#sobre .lema{text-wrap:balance;font-size:clamp(1.5rem,2.1vw,2.1rem);line-height:1.2;letter-spacing:-.025em}
+#sobre p+p{margin-top:.6rem}
 
 /* tags à mostra em volta dos textos, como no código; o "" faz o leitor de tela pular elas */
 .item>div>*{text-wrap:pretty}
@@ -197,14 +197,12 @@ dialog[open]{opacity:1}
  .metade{padding:clamp(3rem,7vw,5rem) var(--lado)}
  .metade+.metade{border-left:0;border-top:1px solid var(--fio)}
 }
-/* computador: três partes iguais, com o texto do "sobre mim" um pouco maior */
+/* computador: três partes iguais */
 @media(min-width:1101px){
  .metade>h2{font-size:clamp(2.2rem,3.4vw,4.2rem)}
  .sei>div{grid-template-columns:7.25rem minmax(0,1fr);column-gap:.75rem}
- #sobre .item{max-width:38rem}
- #sobre .item p:not(.tag){font-size:clamp(1.125rem,1.35vw,1.4rem)}
- #sobre .item p+p:not(.tag){margin-top:1.1rem}
- #sobre .item p.lema{font-size:clamp(1.6rem,2.35vw,2.9rem);line-height:1.12;letter-spacing:-.035em;margin-bottom:1.4rem}
+ .metade{--bloco:38rem}
+ .sei dd{font-size:clamp(1.05rem,1.3vw,1.25rem)}
 }
 #abreMenu{display:none}
 
