@@ -39,10 +39,9 @@ button{cursor:pointer}
 /* textos dos cantos em matriz de pontos, como o desenho */
 .menu ul,.sobre{list-style:none}
 .menu{text-align:right}
-.menu p,.menu a,.sobre a,.hora{display:block;font:900 1.5rem/1.35 "Doto","DM Mono",ui-monospace,Consolas,monospace;letter-spacing:-.03em;text-decoration:none}
+.menu p,.menu a,.sobre a{display:block;font:900 1.5rem/1.35 "Doto","DM Mono",ui-monospace,Consolas,monospace;letter-spacing:-.03em;text-decoration:none}
 .menu p,.menu a,.sobre a{padding:.05rem 0}
-.menu a:hover,.menu a:focus-visible,.sobre a:hover,.sobre a:focus-visible,.hora{color:var(--faisca)}
-.hora{font-size:1.125rem;letter-spacing:0}
+.menu a:hover,.menu a:focus-visible,.sobre a:hover,.sobre a:focus-visible{color:var(--faisca)}
 /* "Sobre mim" e "Projetos": letra em degradê azul */
 .base .azul{width:fit-content;background:linear-gradient(90deg,#b4c8ff,#2f6bff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .menu .azul{margin-left:auto}
@@ -191,21 +190,29 @@ dialog[open]{opacity:1}
  .metade{padding:clamp(3rem,7vw,5rem) var(--lado)}
  .metade+.metade{border-left:0;border-top:1px solid var(--fio)}
 }
+#abreMenu{display:none}
+
 /* celular: posicionamento próprio, não a versão do computador encolhida */
 @media(max-width:820px){
  body{font-size:1.0625rem}
- /* abertura: cena em cima, projetos em lista grande, o resto em uma linha no rodapé */
- .abertura{padding:1.25rem;min-height:max(100svh,36rem)}
- .base{flex-direction:column-reverse;align-items:stretch;gap:0}
- .menu{text-align:left}
- .menu .azul{margin-left:0}
- .menu p{font-size:1.25rem;padding:0 0 .35rem}
- .menu a{display:flex;justify-content:space-between;padding:.45rem 0;font-size:1.75rem;line-height:1.25;border-top:1px solid var(--fio)}
- .menu a::after{content:"→";content:"→"/"";font-family:"Host Grotesk",sans-serif;font-weight:400;font-size:1.35rem;color:var(--faisca)}
- .base>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;border-top:1px solid var(--fio);padding-top:.35rem}
- .sobre{display:flex;flex-wrap:wrap;justify-content:space-between;width:100%}
- .sobre a{padding:.55rem 0;font-size:clamp(1rem,4.9vw,1.25rem)}
- .hora{font-size:1rem}
+ /* abertura: só a cena; o resto fica no menu de três tracinhos */
+ .abertura{padding:1.25rem;min-height:max(100svh,30rem)}
+ .base{display:none}
+ #abreMenu{display:grid;align-content:center;gap:6px;position:fixed;z-index:2;top:.75rem;right:.75rem;width:3rem;height:3rem;padding:0 .7rem;border-radius:14px;background:rgb(2 2 4/.75)}
+ #abreMenu i{height:2px;border-radius:2px;background:var(--tinta)}
+ #abreMenu i:last-child{width:65%;margin-left:auto;background:var(--faisca)}
+ #menu{padding:1.25rem}
+ #fechaMenu{display:block;margin:-.25rem 0 0 auto;padding:.5rem 0 .5rem 1rem;color:var(--tinta)}
+ #menu nav{margin-top:1.75rem}
+ #menu details{border-top:1px solid var(--fio)}
+ #menu details:last-child{border-bottom:1px solid var(--fio)}
+ #menu summary{display:flex;justify-content:space-between;align-items:center;list-style:none;padding:.9rem 0;font:900 2.4rem/1.2 "Doto","DM Mono",ui-monospace,Consolas,monospace;letter-spacing:-.03em;color:#6f97ff;cursor:pointer}
+ #menu summary::-webkit-details-marker{display:none}
+ #menu summary::after{content:"+";content:"+"/"";font:300 2rem/1 "Host Grotesk",sans-serif;color:var(--faisca)}
+ #menu [open]>summary::after{content:"–";content:"–"/""}
+ #menu ul{list-style:none;padding-bottom:1rem}
+ #menu li a{display:block;padding:.6rem 0;font-size:1.5rem;line-height:1.3;letter-spacing:-.015em;text-decoration:none}
+ #menu li a:active{color:var(--faisca)}
  #fechar{right:1.25rem}
  .projeto{padding:1.25rem}
  .fileira{--alto:clamp(12rem,calc((100svh - 10.5rem)/2),26rem);margin-inline:-1.25rem}
@@ -252,6 +259,33 @@ dialog[open]{opacity:1}
 </head>
 <body>
 
+<!-- Menu do celular: três tracinhos no alto, com as abas Projetos e Sobre mim -->
+<button id="abreMenu" type="button" aria-label="Abrir o menu" aria-haspopup="dialog"><i></i><i></i><i></i></button>
+<dialog id="menu" aria-label="Menu" data-fora>
+  <button class="mono" id="fechaMenu" type="button">fechar ✕</button>
+  <nav aria-label="Menu do site">
+    <details name="menu" open>
+      <summary>Projetos</summary>
+      <ul>
+        <li><a href="#p-grc">TOP UP GRC</a></li>
+        <li><a href="#p-marmokle">Marmokle</a></li>
+        <li><a href="#p-chat">Chat com IA</a></li>
+        <li><a href="#p-indice">Índice em Java</a></li>
+      </ul>
+    </details>
+    <details name="menu">
+      <summary>Sobre mim</summary>
+      <ul>
+        <li><a href="#sobre">Quem eu sou</a></li>
+        <li><a href="#atendimento">Atendimento</a></li>
+        <li><a href="#codigo">Código</a></li>
+        <li><a href="#p-fotos">Fotos</a></li>
+        <li><a href="#contato">Fale comigo</a></li>
+      </ul>
+    </details>
+  </nav>
+</dialog>
+
 <header class="abertura" id="abertura">
   <canvas id="cena" role="img" aria-label="Uma pessoa de costas, com moletom branco de capuz e headset preto, programando em três monitores. No monitor da direita passam cards de fotos. Na mesa, três carrinhos de F1 de montar; na parede, uma prateleira com câmera, capacete e controle, uma janela com a lua sobre o mar e um quadro com um carro de F1 de bico para baixo. Tudo desenhado em pontos"></canvas>
   <h1 class="escondido" data-fora>João Benedito, estudante de sistemas em Fortaleza</h1>
@@ -263,7 +297,6 @@ dialog[open]{opacity:1}
         <li><a href="#p-fotos" data-forma="fotos">Fotos</a></li>
         <li><a href="#contato">Fale comigo</a></li>
       </ul>
-      <p class="hora">Fortaleza, <time id="hora"></time></p>
     </div>
     <nav class="menu" aria-labelledby="titulo-projetos">
       <p class="azul" id="titulo-projetos">Projetos</p>
@@ -871,7 +904,7 @@ async function madrugada() {
     const cel = L < 821, y0 = meio.offsetTop, fimMeio = y0 + meio.offsetHeight, C = (cel ? 2.4 : Math.max(3.4, 4 * lim(A / 900, .8, 1.6))) * NIVEIS[nivel][1] * dpr;
     cols = Math.ceil(L * dpr / C); rows = Math.ceil(A * dpr / C);
     // a cena vai do alto da tela até os textos de baixo
-    const alto = cel ? y0 : 14, un = Math.min((fimMeio - alto) / 6.75, L / (cel ? 10.4 : 13.4)); // un: quantos pixels vale 1 unidade da cena
+    const alto = cel ? y0 : 14, un = Math.min((fimMeio - alto) / 6.75, L / (cel ? 10.2 : 13.4)); // un: quantos pixels vale 1 unidade da cena
     const centro = alto + (fimMeio - alto - 6.75 * un) / 2 + 5.1 * un, mesa = 1 - (centro + 1.5 * un) / A, base = 1 - fimMeio / A + .025, ate = Math.max(mesa - .07, base);
     pes = [ate, Math.max(mesa, ate + .02), ...(cel ? [base, base + .05] : [.012, .05])]; // onde o desenho termina: lados e meio
     U.C.value = C; U.res.value.set(cols * C, rows * C); U.dpr.value = dpr; const fino = NIVEIS[nivel][2]; alvo.setSize(cols * fino, rows * fino); U.lod.value = Math.log2(fino);
@@ -1124,14 +1157,17 @@ async function abrir(hash) {
 function fechar() { if (history.state?.daqui) history.back(); else { history.replaceState(null, "", location.pathname + location.search); seguirLink(); } }
 document.addEventListener("click", e => { const a = e.target.closest('a[href^="#p-"]'); if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); abrir(a.hash); } });
 document.getElementById("fechar").onclick = fechar;
+
+// menu do celular: escolher um tópico fecha o menu e vai até ele
+{
+  const menu = document.getElementById("menu"), abre = document.getElementById("abreMenu");
+  abre.onclick = () => { const [projetos, sobre] = menu.querySelectorAll("details"); sobre.open = false; projetos.open = true; menu.showModal(); }; document.getElementById("fechaMenu").onclick = () => menu.close();
+  menu.addEventListener("click", e => { if (e.target.closest("a")) menu.close(); }, true); matchMedia("(max-width:820px)").addEventListener("change", () => menu.close());
+}
 janela.addEventListener("cancel", e => { e.preventDefault(); fechar(); }); // tecla Esc
 addEventListener("popstate", seguirLink); seguirLink();
 
-// ===== 5. Hora de Fortaleza =====
-const hora = () => { document.getElementById("hora").textContent = new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Fortaleza" }).format(new Date()); };
-hora(); setInterval(hora, 15000);
-
-// ===== 6. Busca: a ideia do índice, no site inteiro =====
+// ===== 5. Busca: a ideia do índice, no site inteiro =====
 {
   const busca = document.getElementById("busca"), aviso = document.getElementById("aviso");
   const limpa = t => [...t].map(c => c.normalize("NFD")[0]).join("").toLowerCase();
