@@ -191,35 +191,62 @@ dialog[open]{opacity:1}
  .metade{padding:clamp(3rem,7vw,5rem) var(--lado)}
  .metade+.metade{border-left:0;border-top:1px solid var(--fio)}
 }
+/* celular: posicionamento próprio, não a versão do computador encolhida */
 @media(max-width:820px){
  body{font-size:1.0625rem}
- .abertura{padding:1.25rem;min-height:max(100svh,38rem)}
- .menu p,.menu a,.sobre a{padding:.35rem 0;font-size:clamp(.95rem,5vw,1.35rem)}
- .hora{font-size:clamp(.8rem,4vw,1.125rem)}
- .base{gap:.75rem}
+ /* abertura: cena em cima, projetos em lista grande, o resto em uma linha no rodapé */
+ .abertura{padding:1.25rem;min-height:max(100svh,36rem)}
+ .base{flex-direction:column-reverse;align-items:stretch;gap:0}
+ .menu{text-align:left}
+ .menu .azul{margin-left:0}
+ .menu p{font-size:1.25rem;padding:0 0 .35rem}
+ .menu a{display:flex;justify-content:space-between;padding:.45rem 0;font-size:1.75rem;line-height:1.25;border-top:1px solid var(--fio)}
+ .menu a::after{content:"→";content:"→"/"";font-family:"Host Grotesk",sans-serif;font-weight:400;font-size:1.35rem;color:var(--faisca)}
+ .base>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;border-top:1px solid var(--fio);padding-top:.35rem}
+ .sobre{display:flex;flex-wrap:wrap;justify-content:space-between;width:100%}
+ .sobre a{padding:.55rem 0;font-size:clamp(1rem,4.9vw,1.25rem)}
+ .hora{font-size:1rem}
  #fechar{right:1.25rem}
  .projeto{padding:1.25rem}
- .fileira{margin-inline:-1.25rem}
+ .fileira{--alto:clamp(12rem,calc((100svh - 10.5rem)/2),26rem);margin-inline:-1.25rem}
+ /* partes do meio: uma coluna só, a etiqueta em cima do texto */
+ .metade>h2{margin-bottom:1.75rem}
+ .item>div{padding-left:1rem}
+ .fecha{margin-top:1.5rem}
+ .sei>div{grid-template-columns:minmax(0,1fr);padding:.55rem 0}
+ .sei dd+dd{grid-column:1}
  .contato{min-height:46rem;padding-top:3rem}
  .dentro,.topo,.mostra,.mais{grid-template-columns:minmax(0,1fr)}
  .mais{gap:1.25rem}
- /* no celular só a função da vez mostra o texto, para tudo caber com a página travada */
- .preso .mostra{gap:1rem}
- .funcoes button{padding:.35rem 0 .35rem 1rem}
- .funcoes b{font-size:1.125rem}
- .preso .funcoes span{height:4.2em;overflow:hidden}
- .preso .funcoes button:not([aria-current]) span{height:0}
- .ide{grid-template-columns:minmax(0,1fr)}
+ .topo h2{font-size:clamp(2.7rem,13.5vw,4.5rem)}
+ .topo .primeiro{font-size:1.25rem}
+ /* projeto: tela em pé e, embaixo, uma função por vez com barrinhas, como nos stories */
+ .preso .mostra{gap:.9rem}
+ .preso .tecs,.preso .topo{transition:opacity .25s}
+ .travado .tecs,.travado .topo{opacity:0} /* travou: só a tela e a função, sem texto cortado em cima */
+ .preso .tela img{height:min(150vw - 3.75rem,100svh - 17.2rem);aspect-ratio:auto;object-fit:cover;object-position:top}
+ .funcoes{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0 .35rem;position:relative;height:7.6rem}
+ .funcoes button{position:static;height:2.75rem;margin-top:-.5rem;padding:1.1rem 0 0}
+ .funcoes button::before,.funcoes button::after{display:block;position:static;width:100%;height:3px;border-radius:2px}
+ .funcoes button::after{margin-top:-3px;transform-origin:left;transform:scaleX(var(--cheio,0))}
+ .funcoes b,.funcoes span{position:absolute;left:0;right:0;opacity:0;pointer-events:none;transition:opacity .25s}
+ .funcoes b{top:1.6rem;font-size:1.5rem}
+ .funcoes span{top:3.65rem;font-size:1.0625rem;text-wrap:pretty}
+ .funcoes [aria-current] b,.funcoes [aria-current] span{opacity:1}
+ /* no chat a conversa vem primeiro: a tela inteira do sistema não se lê aqui */
+ #p-chat .tela{display:none}
+ .gerentinho{min-height:30rem}
+ .ide{grid-template-columns:minmax(0,1fr);font-size:.75rem;line-height:1.75rem}
  .arquivo+.arquivo{border-left:0;border-top:1px solid var(--fio)}
- .linhas textarea{min-height:0}
- /* tela de computador no celular: ampliada fica alta e desliza de lado */
- #ampliada.larga{overflow-x:auto;justify-items:start}
- #ampliada.larga img{max-width:none;height:58svh;align-self:center}
- #ampliada.larga p{position:sticky;left:0;width:calc(100vw - 2rem)}
+ .linhas{max-height:none}
+ .linhas li{padding-left:.75rem}
+ .linhas textarea{min-height:0;padding:0 .5rem 0 2.4rem}
+ .dentro pre{padding:1rem;font-size:.75rem}
+ #ampliada{background:#000}
 }
 /* tela baixa: tudo mais junto, para o conjunto travado caber inteiro */
 @media(min-width:821px) and (max-height:800px){.topo{margin:.9rem 0 1.1rem}.topo .primeiro{font-size:1.35rem}.funcoes button{padding:.4rem 0 .4rem 1rem}.funcoes b{font-size:1.125rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}dialog,.tela img,.funcoes button{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}dialog,.tela img,.funcoes button,.funcoes b,.funcoes span{transition:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"}}</script>
 </head>
@@ -938,7 +965,7 @@ madrugada().catch(e => { console.warn("Abertura em 3D não carregou:", e); const
 const paredeDeFotos = (() => {
   const grande = document.getElementById("ampliada"), [ant, prox, sai] = grande.querySelectorAll("button"), img = grande.querySelector("img"), conta = grande.querySelector("span"); let qual = 0, ligada = false, pedido = 0, antes = 0, album = FOTOS, pasta = "fotos/";
   const ver = i => { qual = (i + album.length) % album.length; img.src = pasta + album[qual].arquivo; img.alt = album[qual].sobre; conta.textContent = album.length > 1 ? `${qual + 1} de ${album.length}` : ""; ant.hidden = prox.hidden = album.length < 2; if (!grande.open) grande.showModal(); };
-  const verDe = (i, a, p) => { album = a; pasta = p; grande.classList.toggle("larga", a !== FOTOS); grande.setAttribute("aria-label", a === FOTOS ? "Foto ampliada" : "Tela ampliada"); ver(i); };
+  const verDe = (i, a, p) => { album = a; pasta = p; grande.setAttribute("aria-label", a === FOTOS ? "Foto ampliada" : "Tela ampliada"); ver(i); };
   ant.onclick = () => ver(qual - 1); prox.onclick = () => ver(qual + 1); sai.onclick = () => grande.close(); grande.onclick = e => { if (e.target === grande) grande.close(); };
   grande.addEventListener("keydown", e => { if (e.key === "ArrowLeft") ver(qual - 1); if (e.key === "ArrowRight") ver(qual + 1); });
   const metade = Math.ceil(FOTOS.length / 2);
@@ -967,15 +994,16 @@ document.querySelectorAll(".mostra").forEach(m => {
   const janela = document.getElementById("janela"), tela = m.querySelector(".tela"), img = tela.querySelector("img"), bs = [...m.querySelectorAll("[data-tela]")], nome = m.closest(".projeto").getAttribute("aria-label");
   if (!bs.length) { tela.onclick = () => paredeDeFotos.verDe(0, [{ arquivo: img.getAttribute("src").slice(6), sobre: img.alt }], "telas/"); return; }
   const album = bs.map(b => ({ arquivo: b.dataset.tela + ".webp", sobre: `Tela de ${b.querySelector("b").textContent} do ${nome}, com dados inventados` }));
-  const imgs = album.map((a, i) => { const x = i ? new Image(1600, 1000) : img; x.alt = ""; if (i) { x.dataset.src = "telas/" + a.arquivo; tela.append(x); } return x; });
+  const pasta = matchMedia("(max-width:820px)").matches ? "telas/cel/" : "telas/"; if (pasta !== "telas/") img.src = pasta + album[0].arquivo;
+  const imgs = album.map((a, i) => { const x = i ? new Image(1600, 1000) : img; x.alt = ""; if (i) { x.dataset.src = pasta + a.arquivo; tela.append(x); } return x; });
   const trilho = m.closest(".trilho"), preso = trilho.firstElementChild; let qual = -1, passo = 1, comeco = 0;
   const mostra = i => { if (i === qual) return; qual = i; imgs.forEach((x, k) => x.classList.toggle("espera", k > i)); tela.setAttribute("aria-label", "Ampliar: " + album[i].sobre); bs.forEach((b, k) => k === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")); };
-  const rola = () => { if (!trilho.offsetHeight) return; const p = Math.max(0, Math.min(bs.length, (janela.scrollTop - comeco) / passo)); mostra(Math.min(bs.length - 1, Math.floor(p))); bs.forEach((b, k) => b.style.setProperty("--cheio", Math.max(0, Math.min(1, p - k)).toFixed(3))); };
+  const rola = () => { if (!trilho.offsetHeight) return; trilho.classList.toggle("travado", comeco > 24 && janela.scrollTop > comeco - 24); const p = Math.max(0, Math.min(bs.length, (janela.scrollTop - comeco) / passo)); mostra(Math.min(bs.length - 1, Math.floor(p))); bs.forEach((b, k) => b.style.setProperty("--cheio", Math.max(0, Math.min(1, p - k)).toFixed(3))); };
   // trava com o fim do conjunto à vista: em janela baixa, o título sobe antes de travar
   const mede = () => { if (!trilho.offsetHeight) return; const alto = janela.clientHeight, topo = Math.min(24, alto - preso.offsetHeight - 16); passo = alto * .55; preso.style.top = topo + "px"; trilho.style.height = preso.offsetHeight + passo * bs.length + "px"; comeco = trilho.offsetTop - topo; rola(); };
   janela.addEventListener("scroll", rola, { passive: true }); const ro = new ResizeObserver(() => { imgs.forEach(x => { if (x.dataset.src && trilho.offsetHeight) { x.src = x.dataset.src; delete x.dataset.src; } }); mede(); }); ro.observe(preso); ro.observe(janela);
   bs.forEach((b, i) => b.onclick = () => janela.scrollTo({ top: comeco + passo * (i + .5), behavior: parado ? "auto" : "smooth" }));
-  tela.onclick = () => paredeDeFotos.verDe(qual, album, "telas/");
+  tela.onclick = () => paredeDeFotos.verDe(qual, album, pasta);
 });
 
 // ===== Gerentinho para testar: as respostas prontas são as do sistema =====
